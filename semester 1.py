@@ -133,23 +133,38 @@ while heroHP > 0 and enemyHP > 0:
                 print("Laezel hits!")
             else:
                 print("Laezel misses!")
-while heroHP > 0 and enemyHP > 0:
-    if enemyInit >= heroInit:
-        roll = r.randint(1, 20)
-        print(f"{roll}")
-        if  roll == 20:
-            heroHP -= enemyDamage * 2
-            print("Laezel gets a critical hit!")
-        elif roll != 1 and roll + enemyAC >= heroAC:
-            heroHP -= enemyDamage
-            print("goblin hits!")
-        else:
-            print("goblin misses!")
-            print("Laezel hits!")
+            roll = r.randint(1,20)
+            print(f"{roll}")
+            if  roll == 20:
+                heroHP -= enemyDamage * 2
+                print("Goblin gets a critical hit!")
+            elif roll != 1 and roll + heroAtk >= enemyAC:
+                enemyHP -= heroDamage
+                print("Goblin hits!")
+            else:
+                print("Goblin misses!")
 
-else:
-        print("Laezel misses!")
-
+        if enemyInit >= heroInit:
+            roll = r.randint(1,20)
+            print(f"{roll}")
+            if  roll == 20:
+                heroHP -= enemyDamage * 2
+                print("Goblin gets a critical hit!")
+            elif roll != 1 and roll + heroAtk >= enemyAC:
+                enemyHP -= heroDamage
+                print("Goblin hits!")
+            else:
+                print("Goblin misses!")
+            roll = r.randint(1,20)
+            print(f"{roll}")
+            if  roll == 20:
+                enemyHP -= heroDamage * 2
+                print("Laezel gets a critical hit!")
+            elif roll != 1 and roll + heroAtk >= enemyAC:
+                enemyHP -= heroDamage
+                print("Laezel hits!")
+            else:
+                print("Laezel misses!")
 print("Laezel HP:", (0, heroHP))
 print("Goblin HP:", (0, enemyHP))
 
